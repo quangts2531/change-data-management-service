@@ -68,3 +68,40 @@ Time (UTC) | Task | Status | Evidence and result
 04:09:08 | P11.4 | OK | evidence/failures.md describes fault points, recovery and scope of host simulation.
 04:09:08 | P11.6 | OK | evidence/failures.md describes fault points, recovery and scope of host simulation.
 04:09:08 | P11.7 | OK | evidence/failures.md describes fault points, recovery and scope of host simulation.
+04:15:04 | P01.3 | BLOCKED | docs/products.md lists local fields only. Vendor fields, key and pagination still require verification alongside P01.2.
+04:15:04 | P03.6 | OK | README.md covers migration, seed, callback, Excel, on-demand scan, tests, spike and shutdown; CLI --help verified, live-only commands labeled.
+04:15:04 | P11.2 | OK | evidence/failures.md and tests/test_recovery.py verify child writer exit, abrupt DB death, all inputs and durable replay.
+04:15:04 | P11.5 | OK | evidence/failures.md and tests/test_recovery.py verify child writer exit, abrupt DB death, all inputs and durable replay.
+04:15:04 | P11.8 | OK | evidence/failures.md and tests/test_recovery.py verify child writer exit, abrupt DB death, all inputs and durable replay.
+04:15:04 | P12.1 | OK | evidence/test-run.txt, load.md, smoke-final.json and scripts/spike.py: test baseline, 100/100/130, workload limits, host and seed.
+04:15:04 | P12.2 | OK | evidence/test-run.txt, load.md, smoke-final.json and scripts/spike.py: test baseline, 100/100/130, workload limits, host and seed.
+04:15:04 | P12.3 | OK | evidence/test-run.txt, load.md, smoke-final.json and scripts/spike.py: test baseline, 100/100/130, workload limits, host and seed.
+04:15:04 | P12.4 | OK | evidence/test-run.txt, load.md, smoke-final.json and scripts/spike.py: test baseline, 100/100/130, workload limits, host and seed.
+04:15:04 | P12.5 | OK | evidence/test-run.txt, load.md, smoke-final.json and scripts/spike.py: test baseline, 100/100/130, workload limits, host and seed.
+04:15:04 | P13.1 | BLOCKED | Offline operating commands verified; clean Compose, TCP commands and online package download require available daemon, sockets and DNS.
+04:15:04 | P13.2 | OK | docs/design.md, features.md, libraries.md and lessons.md match the implementation; lab Git contains only lab sources, docs and synthetic evidence.
+04:15:04 | P13.4 | OK | docs/design.md, features.md, libraries.md and lessons.md match the implementation; lab Git contains only lab sources, docs and synthetic evidence.
+04:15:04 | P13.5 | OK | docs/design.md, features.md, libraries.md and lessons.md match the implementation; lab Git contains only lab sources, docs and synthetic evidence.
+04:15:04 | P13.6 | OK | docs/design.md, features.md, libraries.md and lessons.md match the implementation; lab Git contains only lab sources, docs and synthetic evidence.
+04:15:04 | P13.8 | OK | evidence/demo.json and evidence/rehearsal.md: a new cluster, real workbook and replay yield three changes across two products.
+04:15:04 | AC01 | BLOCKED | docs/products.md: source, Faker, mutation and replay tested; upstream Products compatibility unverified.
+04:15:04 | AC02 | BLOCKED | evidence/compose.md: Python and PostgreSQL tested, Compose parsed, daemon inaccessible.
+04:15:04 | AC03 | OK | evidence/poll.md, webhook.md and excel.md; actual ASGI routes, clients and scheduled loop, with real PostgreSQL storage.
+04:15:04 | AC04 | OK | evidence/poll.md, webhook.md and excel.md; actual ASGI routes, clients and scheduled loop, with real PostgreSQL storage.
+04:15:04 | AC05 | OK | evidence/poll.md, webhook.md and excel.md; actual ASGI routes, clients and scheduled loop, with real PostgreSQL storage.
+04:15:04 | AC06 | BLOCKED | T1–T9, crash rollback, duplicates and three overlapping paths verified. Remaining independent database connection race needs socket-enabled PostgreSQL.
+04:15:04 | AC07 | OK | evidence/failures.md: four fault families, including abrupt writer and engine termination; machine failure modeled by process loss.
+04:15:30 | P12.6 | OK | evidence/run-1.json and run-2.json each produced 2100 real PostgreSQL records; evidence/load.md lists timing, actual rates, driver CPU/RSS, all zero reconciliation counters and scope.
+04:15:30 | P12.7 | OK | evidence/run-1.json and run-2.json each produced 2100 real PostgreSQL records; evidence/load.md lists timing, actual rates, driver CPU/RSS, all zero reconciliation counters and scope.
+04:15:30 | P12.8 | OK | evidence/run-1.json and run-2.json each produced 2100 real PostgreSQL records; evidence/load.md lists timing, actual rates, driver CPU/RSS, all zero reconciliation counters and scope.
+04:15:30 | P12.9 | OK | evidence/run-1.json and run-2.json each produced 2100 real PostgreSQL records; evidence/load.md lists timing, actual rates, driver CPU/RSS, all zero reconciliation counters and scope.
+04:15:30 | P14.1 | OK | evidence/environment.md final recheck of TCP, Unix, Docker and external DNS; local Git, package and database fallbacks completed.
+04:15:30 | AC08 | OK | evidence/load.md; measured overlap across all three input paths in both instrumented spike trials. Live network capacity is unverified.
+04:16:24 | P13.3 | OK | docs/testing.md links checked against saved evidence files. 24 tests passed, 1 skipped; clean checkout reproduces.
+04:16:24 | P13.7 | OK | evidence/clean.txt: git checkout eb36ee3, independently populated venv, pip check, fresh clusters, pytest and demo succeeded.
+04:16:24 | AC09 | OK | evidence/clean.txt: git checkout eb36ee3, independently populated venv, pip check, fresh clusters, pytest and demo succeeded.
+04:16:24 | AC10 | OK | docs/demo.md, lessons.md, features.md, libraries.md, hoc-lai.md and evidence/rehearsal.md verified.
+04:16:24 | P13.9 | OK | All lab sessions exited, no listening socket or Docker stack started; no runtime data tracked; code and evidence reviewed in nested Git.
+04:16:24 | P14.2 | OK | evidence/summary.md lists all ten ACs, results, recovery commands, open items and learning order.
+
+Final handoff: 88 of 100 agent checks verified. Twelve remain open. See summary.md and the inline BLOCKED entries in the workspace plan. Resume at P01.2 when the specification becomes accessible, or run scripts.verify_compose on a host with Docker and sockets.

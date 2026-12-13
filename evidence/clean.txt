@@ -1,0 +1,42 @@
+eb36ee3
+WARNING: The directory '/home/tangsan/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
+.....................s...                                                [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_recovery.py:241: requires a dedicated multi-session PostgreSQL database
+24 passed, 1 skipped in 24.56s
+{
+  "poll": {
+    "new": 1
+  },
+  "callback": {
+    "outcome": "changed"
+  },
+  "excel": {
+    "duplicate": 1,
+    "new": 1
+  },
+  "replay": {
+    "duplicate": 2
+  },
+  "late": {
+    "outcome": "stale"
+  },
+  "history": [
+    {
+      "quantity": 3,
+      "revision": 1,
+      "product_id": "demo865415addfA"
+    },
+    {
+      "quantity": 8,
+      "revision": 2,
+      "product_id": "demo865415addfA"
+    },
+    {
+      "quantity": 3,
+      "revision": 1,
+      "product_id": "demo865415addfB"
+    }
+  ]
+}
