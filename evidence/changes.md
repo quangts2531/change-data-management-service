@@ -1,0 +1,2 @@
+# Change semantics
+test_matrix_and_rollback applies T1 through T9, checks the row count and highest revision after each input and verifies history revisions [1,2,5]. The second key with the same payload creates its own history. A same-version conflict changes neither table. A Python interruption and a killed PostgreSQL process both leave zero partial changes. test_overlap_and_reconciliation verifies repeated writes arriving through all three paths. Multi-session test_live_lock_race needs a network/listening PostgreSQL database.

@@ -1,0 +1,9 @@
+.git
+.env
+.venv
+.state
+.run
+evidence
+__pycache__
+.pytest_cache
+*.pyc

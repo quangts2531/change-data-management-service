@@ -1,0 +1,2 @@
+# Compose validation
+docker compose -p ksx_lab config --quiet succeeded. The resolved services are source-db, change-db, migrate, inventory, api, worker. Docker daemon access failed with permission denied on /var/run/docker.sock. Image builds, container starts, readiness, driver connectivity and volume recovery require daemon access. Offline demo JSON shows the equivalent three-input application scenario on standalone PostgreSQL.

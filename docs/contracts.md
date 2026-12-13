@@ -1,0 +1,4 @@
+# Local HTTP contract
+GET /lab/products?after=KEY&limit=10 lists snapshots in key order, returning items and next (null on last page). POST /lab/products accepts product_id, name and quantity and returns the new source-assigned revision. POST /webhooks/products accepts a full four-field snapshot. Status 200 reports new, changed, duplicate, stale or unchanged; 409 conflict, 422 validation, 503 unavailable. Lost replies require replay with identical source key and revision.
+
+POST /imports/products accepts a multipart file with field name file and extension .xlsx. Upload one sheet with exactly the columns product_id, revision, name, quantity in that order. Blank rows are skipped. Header/workbook errors reject the file; invalid data rows and conflicts appear in the per-row result. A database outage can leave earlier rows committed. Retain original workbook for replay. Caps default to 5 MiB and 5,000 rows. Local trusted clients only.

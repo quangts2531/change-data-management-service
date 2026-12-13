@@ -1,0 +1,100 @@
+{
+  "prefix": "sp6557d11687-",
+  "target": 38,
+  "source_accepted": 38,
+  "stored": 38,
+  "missing": 0,
+  "extra": 0,
+  "duplicate": 0,
+  "wrong_payload": 0,
+  "wrong_head": 0,
+  "phases": [
+    [
+      2,
+      2
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "source_mismatches": 0,
+  "retries": {},
+  "driver_cpu_seconds": 0.41,
+  "driver_peak_rss_kib": 67364,
+  "successful_calls": {
+    "poll": 6,
+    "source": 38,
+    "callback": 38,
+    "excel": 7
+  },
+  "errors": {},
+  "three_channel_overlap": true,
+  "total_s": 6.063,
+  "drain_wait_s": 0.002,
+  "latency": {
+    "poll": {
+      "p50_ms": 41.18,
+      "p95_ms": 82.33,
+      "p99_ms": 82.33
+    },
+    "source": {
+      "p50_ms": 12.28,
+      "p95_ms": 18.09,
+      "p99_ms": 18.7
+    },
+    "callback": {
+      "p50_ms": 20.17,
+      "p95_ms": 31.0,
+      "p99_ms": 33.42
+    },
+    "excel": {
+      "p50_ms": 17.71,
+      "p95_ms": 47.63,
+      "p99_ms": 47.63
+    }
+  },
+  "observed_commit_upper_bound": {
+    "p50_ms": 54.26,
+    "p95_ms": 1054.28,
+    "p99_ms": 1055.11
+  },
+  "observed_keys": 38,
+  "samples_seconds_sent_stored": [
+    [
+      0.03,
+      0,
+      0
+    ],
+    [
+      1.04,
+      4,
+      4
+    ],
+    [
+      2.05,
+      14,
+      6
+    ],
+    [
+      3.06,
+      24,
+      24
+    ],
+    [
+      4.06,
+      34,
+      34
+    ],
+    [
+      5.06,
+      36,
+      36
+    ]
+  ],
+  "transport": "ASGI; standalone PostgreSQL serializes writers"
+}

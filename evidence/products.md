@@ -1,0 +1,2 @@
+# Inventory
+tests/test_core.py::test_emulator_and_poll used deterministic Faker data, zero initial products, invalid limit, pages 10/10/3, a stable key across revisions and 24 source keys preserved after engine restart. tests/test_recovery.py::test_page_restart_boundaries covers an exact page multiple and keys inserted on both sides of a page boundary. HTTPX MockTransport injects timeout, temporary HTTP failure, repeated cursor and corrupt response during tests. The emulator implements the local contract in docs/products.md.

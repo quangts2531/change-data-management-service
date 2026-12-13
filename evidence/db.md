@@ -1,0 +1,2 @@
+# PostgreSQL
+18.3, fresh per-test clusters initialized with UTF-8 and C collation. test_matrix_and_rollback applied each migration twice, checked the history uniqueness and NOT NULL constraint, forced an exception between the two destination writes, reopened the database and compared persisted rows. test_process_crash_before_commit terminated the engine between INSERT and head update; an independent backend reopened the same data directory and saw zero rows before replay. See test-run.txt. Socket-based role authentication and multi-session row locking remain untested here.

@@ -1,0 +1,2 @@
+# Excel
+test_webhook_excel_recovery used real .xlsx bytes and HTTP multipart. First upload produced 2 new, 1 duplicate, 1 stale and 1 invalid. Both replays (one renamed) produced 3 duplicates, 1 stale and 1 invalid. test_lost_reply_and_partial_file forced an outage after the first committed row; replay returned one duplicate and one new. The complete workbook is parsed before any mutation. The application checks file byte size after multipart parsing; an external ingress would need a request-level limit as well.

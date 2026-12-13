@@ -1,0 +1,35 @@
+{
+  "poll": {
+    "new": 1
+  },
+  "callback": {
+    "outcome": "changed"
+  },
+  "excel": {
+    "duplicate": 1,
+    "new": 1
+  },
+  "replay": {
+    "duplicate": 2
+  },
+  "late": {
+    "outcome": "stale"
+  },
+  "history": [
+    {
+      "quantity": 3,
+      "revision": 1,
+      "product_id": "demo84c0ae88e8A"
+    },
+    {
+      "quantity": 8,
+      "revision": 2,
+      "product_id": "demo84c0ae88e8A"
+    },
+    {
+      "quantity": 3,
+      "revision": 1,
+      "product_id": "demo84c0ae88e8B"
+    }
+  ]
+}
