@@ -342,3 +342,37 @@ def test_independent_channels_and_change_outage(tmp_path, monkeypatch):
                     ).status_code == 413
 
     run(exercise())
+
+
+def test_operator_commands(tmp_path, monkeypatch, caplog):
+    import logging
+    import sys
+    from cdms import manage, poll
+
+    async def exercise():
+        async with harness(tmp_path) as (source, db, inv, api):
+            # Run the operator entry points with their real isolated SQL stores.
+            monkeypatch.setattr(
+                manage, "Database", {"source": source, "change": db}.__getitem__
+            )
+            for command in ("migrate", "seed", "seed"):
+                monkeypatch.setattr(sys, "argv", ["manage", command])
+                manage.main()
+            rows = records(source, "products")
+            assert len(rows) == 23 and all(row["revision"] == 1 for row in rows)
+            original_client = httpx.AsyncClient
+            monkeypatch.setattr(poll, "Database", lambda role: db)
+
+            def local_inventory(**kwargs):
+                return original_client(
+                    **kwargs,
+                    transport=httpx.ASGITransport(app=application("source", source)),
+                )
+
+            monkeypatch.setattr(httpx, "AsyncClient", local_inventory)
+            with caplog.at_level(logging.INFO):
+                await poll.worker(once=True)
+            assert "scan complete" in caplog.text
+            assert len(records(db, "history")) == 23
+
+    run(exercise())

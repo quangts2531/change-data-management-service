@@ -1,3 +1,4 @@
+import argparse
 import asyncio
 import logging
 import os
@@ -52,20 +53,19 @@ async def scan(client, db, size=10, attempts=3, pause=asyncio.sleep):
         cursor = nxt
 
 
-async def worker():
+async def worker(once=False):
     interval = positive("POLL_SECONDS", 5)
     db = Database("change")
     async with httpx.AsyncClient(
         base_url=url("INVENTORY_URL", "http://127.0.0.1:18081"),
         timeout=positive("TIMEOUT_SECONDS", 5),
     ) as client:
-        await scheduled(
-            client,
-            db,
-            interval,
-            positive("PAGE_SIZE", 10, 500),
-            positive("ATTEMPTS", 3),
-        )
+        size = positive("PAGE_SIZE", 10, 500)
+        attempts = positive("ATTEMPTS", 3)
+        if once:
+            log.info("scan complete %s", await scan(client, db, size, attempts))
+        else:
+            await scheduled(client, db, interval, size, attempts)
 
 
 async def scheduled(client, db, interval, size, attempts, pause=asyncio.sleep):
@@ -80,4 +80,8 @@ async def scheduled(client, db, interval, size, attempts, pause=asyncio.sleep):
 
 if __name__ == "__main__":
     logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
-    asyncio.run(worker())
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--once", action="store_true", help="Scan the current inventory and exit"
+    )
+    asyncio.run(worker(parser.parse_args().once))

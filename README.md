@@ -55,7 +55,7 @@ curl -fsS -X POST http://127.0.0.1:18081/lab/products -H 'Content-Type: applicat
 .venv/bin/python -m clients.send upload .run/product.xlsx
 ```
 
-The HTTP reply includes X-Request-ID. Enable uvicorn debug logging to correlate it with method outcome and path. Use worker logs and the history queries to distinguish an accepted duplicate from an unprocessed change. After replay, stop the project while retaining its volumes.
+Run one scan on demand using `.venv/bin/python -m cdms.poll --once` in the configured host environment. The HTTP reply includes X-Request-ID. Enable uvicorn debug logging to correlate it with method outcome and path. Use worker logs and the history queries to distinguish an accepted duplicate from an unprocessed change. After replay, stop the project while retaining its volumes.
 
 ```sh
 docker compose -p ksx_lab stop
